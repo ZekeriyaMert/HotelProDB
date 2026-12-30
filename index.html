@@ -3,11 +3,264 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HotelProDB | SQL Veritabanı</title>
+  <title>HOTELPRO2 | Proje Vitrini</title>
+  <style>
+    :root {
+      --bg: #0d0b14;
+      --card: #171326;
+      --border: #2a2342;
+      --text: #f8fafc;
+      --muted: #a1a1b5;
+      --accent: #8b5cf6;
+      --accent-hover: #7c3aed;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .wrap {
+      width: 92%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 0 72px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: bold;
+      color: var(--accent);
+      background: rgba(139, 92, 246, 0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 { font-size: 36px; margin-bottom: 10px; }
+    h2 { font-size: 22px; margin: 42px 0 14px; }
+    p { color: var(--muted); }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--card);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .card h3 { font-size: 16px; margin-bottom: 6px; }
+
+    .card code {
+      color: var(--text);
+      background: rgba(139, 92, 246, 0.16);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
+    .gallery-card { padding: 12px; }
+
+    .gallery-card img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      cursor: zoom-in;
+      background: #211b36;
+    }
+
+    .gallery-card strong {
+      display: block;
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .gallery-card span {
+      display: block;
+      margin-top: 3px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 10, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 99;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 88vh;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 860px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      h1 { font-size: 28px; }
+    }
+  </style>
 </head>
-<body style="font-family: Arial, sans-serif; background: #0d0b14; color: #f8fafc; padding: 40px;">
-  <h1>HotelProDB</h1>
-  <p>HOTELPRO2 masaüstü uygulaması için MSSQL veritabanı sorgu ve tablo deposu.</p>
-  <p><a href="./SQLQuery1.sql" style="color: #8b5cf6;">SQLQuery1.sql dosyasını görüntüle</a></p>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="btn" href="https://zekeriyamert.github.io/kisisel-portfolyo/">← Portfolyoya Dön</a>
+      <a class="btn" href="https://github.com/ZekeriyaMert/HotelProDB" target="_blank" rel="noopener noreferrer">GitHub Deposu</a>
+    </div>
+
+    <span class="badge">C# Windows Forms • SQL Server</span>
+    <h1>HOTELPRO2</h1>
+    <p>
+      Oda yönetimi, rezervasyon planlama, giriş/çıkış (check-in / check-out), ödeme kaydı ve
+      özet raporlama süreçlerini tek arayüzde toplayan otel yönetim masaüstü uygulaması.
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="#ekranlar">Ekran Görüntüleri</a>
+      <a class="btn" href="SQLQuery1.sql" target="_blank" rel="noopener noreferrer">SQLQuery1.sql Dosyasını Aç</a>
+    </div>
+
+    <h2>Ne İşe Yarıyor &amp; Neler Yaptım?</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Giriş &amp; Durum Paneli</h3>
+        <p>Giriş doğrulaması, aktif kullanıcı bilgisi ve boş/dolu/temizlik/bakım oda sayaçları.</p>
+      </div>
+      <div class="card">
+        <h3>Oda &amp; Rezervasyon</h3>
+        <p>Oda tipi/durumu yönetimi, müşteri-oda eşleştirme ve tarih aralıklı rezervasyon CRUD akışı.</p>
+      </div>
+      <div class="card">
+        <h3>Konaklama, Ödeme &amp; Rapor</h3>
+        <p>Giriş/çıkış işlemleri, ödeme türüne göre tahsilat kaydı ve filtrelenebilir gelir raporları.</p>
+      </div>
+    </div>
+
+    <h2 id="ekranlar">Ekran Görüntüleri</h2>
+    <div class="grid-3">
+      <div class="card gallery-card">
+        <img src="giris.png" alt="Giriş ekranı" onclick="acLightbox(this.src)">
+        <strong>Giriş</strong>
+        <span>Kullanıcı adı ve şifre ile giriş paneli</span>
+      </div>
+      <div class="card gallery-card">
+        <img src="ana-sayfa.png" alt="AnaSayfa ekranı" onclick="acLightbox(this.src)">
+        <strong>AnaSayfa</strong>
+        <span>Oda durumu sayaçları, modül menüsü ve rezervasyonlar</span>
+      </div>
+      <div class="card gallery-card">
+        <img src="oda-yonetimi.png" alt="Odayönetimi ekranı" onclick="acLightbox(this.src)">
+        <strong>Odayönetimi</strong>
+        <span>Oda no, oda tipi, durum ve CRUD butonları</span>
+      </div>
+      <div class="card gallery-card">
+        <img src="rezervasyon.png" alt="Rezervasyon ekranı" onclick="acLightbox(this.src)">
+        <strong>Rezervasyon</strong>
+        <span>Müşteri, oda ve giriş/çıkış tarihleriyle kayıt</span>
+      </div>
+      <div class="card gallery-card">
+        <img src="konaklama.png" alt="Konaklama ekranı" onclick="acLightbox(this.src)">
+        <strong>Konaklama</strong>
+        <span>Rezervasyon seçimi, açıklama, giriş yap ve çıkış yap</span>
+      </div>
+      <div class="card gallery-card">
+        <img src="odemeler.png" alt="Odemeler ekranı" onclick="acLightbox(this.src)">
+        <strong>Odemeler</strong>
+        <span>Konaklama bazlı tutar, ödeme türü ve tarih kaydı</span>
+      </div>
+      <div class="card gallery-card">
+        <img src="raporlar.png" alt="Raporlar ekranı" onclick="acLightbox(this.src)">
+        <strong>Raporlar</strong>
+        <span>Rapor türü filtreleme ve toplam tutar özeti</span>
+      </div>
+    </div>
+
+    <h2>Yapım Aşamaları (Nasıl Yapıldı?)</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>1. Veritabanı ve Rapor Kurgusu</h3>
+        <p>Odalar, müşteriler, rezervasyonlar, konaklamalar ve ödemeler için MSSQL yapısı <code>SQLQuery1.sql</code> ile kurgulandı.</p>
+      </div>
+      <div class="card">
+        <h3>2. Form ve Gezinme Mimarisi</h3>
+        <p>Sol menüden erişilen giriş, ana sayfa, oda yönetimi, rezervasyon, konaklama, ödeme ve rapor formları oluşturuldu.</p>
+      </div>
+      <div class="card">
+        <h3>3. Operasyon ve Hesap Akışı</h3>
+        <p>Oda durum sayaçları, giriş/çıkış kontrolü, tahsilat kaydı ve rapor filtreleme butonları veritabanına bağlandı.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="Büyütülmüş form ekran görüntüsü">
+  </div>
+
+  <script>
+    function acLightbox(src) {
+      const box = document.getElementById("lightbox");
+      const img = document.getElementById("lightboxImg");
+      img.src = src;
+      box.classList.add("open");
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        document.getElementById("lightbox").classList.remove("open");
+      }
+    });
+  </script>
 </body>
 </html>
